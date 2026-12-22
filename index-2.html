@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA ZONE — N°01</title>
+<meta name="claude:search" content="Magazine photo numérique à feuilleter, avec effet de pages qui se tournent. Numéro 01 de La Zone : un match de rugby espoir Racing – Rouen en photos, mélange de couleur et de noir et blanc, avec un édito et une série sur de jeunes joueurs de 18 ans. Style éditorial épuré, bleu royal et blanc. Flipbook, e-magazine, portfolio photo de sport.">
+<style>
+:root{--blue:#022984;--bg:#050d24;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 35%,#0d1f52 0%,var(--bg) 65%);color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden}
+header{height:52px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:800}
+header span{opacity:.55;font-weight:600;letter-spacing:.2em}
+#stage{width:100vw;height:calc(100dvh - 52px - 64px);overflow:hidden;padding:0 2vw}
+#book{width:100%;height:100%;transition:transform .6s ease}
+footer{height:64px;display:flex;align-items:center;justify-content:center;gap:18px}
+footer button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer}
+footer button:hover{background:rgba(255,255,255,.18)}
+#count{min-width:120px;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.85}
+#hint{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:rgba(2,41,132,.92);padding:10px 18px;border-radius:999px;font-size:12px;letter-spacing:.06em;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+
+/* Pages */
+.page{background:#fff;overflow:hidden;container-type:inline-size;color:#0a1020}
+.page .in{position:relative;width:100%;height:100%;overflow:hidden}
+.page img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.fb img{position:absolute;inset:0}
+.tag{position:absolute;bottom:5cqw;background:var(--blue);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:3cqw;padding:1.6cqw 2.8cqw;line-height:1}
+.tag.l{left:5cqw}.tag.r{right:5cqw}
+.folio{position:absolute;top:4.5cqw;font-size:2.4cqw;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.55)}
+.folio.l{left:5cqw}.folio.r{right:5cqw}
+.folio.dark{color:var(--blue);text-shadow:none}
+.folio.light{color:#fff;text-shadow:none}
+
+h2{margin:0;font-weight:900;text-transform:uppercase;color:var(--blue);line-height:.9;letter-spacing:-.01em}
+.sub{font-size:2.6cqw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.txt{font-size:3.3cqw;line-height:1.55}
+.txt p{margin:0 0 2.6cqw}
+
+/* Édito */
+.edito{padding:11cqw 8cqw 8cqw}
+.edito h2{font-size:21cqw}
+.edito .bar{height:1.4cqw;width:22cqw;background:var(--blue);margin:5cqw 0 4cqw}
+.edito .sub{margin-bottom:6cqw}
+.edito .sig{margin-top:5cqw;font-weight:900;color:var(--blue);font-size:3.4cqw;letter-spacing:.06em}
+
+/* Bandes */
+.band .ph{position:absolute;left:0;right:0;height:54%}
+.band.top .ph{top:0}
+.band.bot .ph{bottom:0}
+.band .copy{position:absolute;left:8cqw;right:8cqw}
+.band.top .copy{top:60%}
+.band.bot .copy{top:9cqw}
+.band.bot .copy.q{top:auto;bottom:calc(54% + 7cqw)}
+.band h2{font-size:15cqw;margin-bottom:4cqw}
+.band .txt{max-width:70cqw}
+
+/* Page bleue */
+.blue{background:var(--blue);color:#fff}
+.blue .in{background:var(--blue)}
+.blue h2{color:#fff}
+.mel h2{position:absolute;left:8cqw;top:9cqw;font-size:17cqw}
+.mel .sq{position:absolute;left:0;right:0;bottom:0;height:90cqw}
+.mel .sub{position:absolute;left:8cqw;top:36cqw;color:#fff;opacity:.9}
+
+.ans{padding:9cqw 8cqw}
+.ans .big{font-size:78cqw;font-weight:900;line-height:.78;letter-spacing:-.04em;margin:0 0 0 -3cqw}
+.ans .answ{font-size:22cqw;font-weight:900;line-height:.9;letter-spacing:-.01em;margin-top:3cqw}
+.ans .txt{margin-top:9cqw;max-width:78cqw;font-size:3.5cqw}
+.ans .txt p{margin-bottom:3cqw}
+
+/* Citation */
+.quote .qbar{height:1.4cqw;width:22cqw;background:var(--blue);margin-bottom:5cqw}
+.quote q{display:block;quotes:none;font-size:8.4cqw;font-weight:900;line-height:1.02;text-transform:uppercase;color:var(--blue);letter-spacing:-.01em}
+.quote .who{margin-top:5cqw}
+
+/* Dos */
+.back img{position:absolute;inset:0}
+.binfo{position:absolute;left:7cqw;width:62cqw;color:#0a1020}
+.binfo.t{top:10cqw}
+.binfo.b{bottom:22cqw}
+.bt{font-size:9cqw;font-weight:900;text-transform:uppercase;color:var(--blue);line-height:.9}
+.bs{font-size:2.6cqw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-top:2.4cqw}
+.bl{font-size:3.6cqw;line-height:1.45;margin:6cqw 0 0}
+.binfo dl{margin:0;display:grid;grid-template-columns:25cqw 1fr;row-gap:3.2cqw;font-size:3cqw;line-height:1.4}
+.binfo dt{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:2.3cqw;color:var(--blue);padding-top:.7cqw}
+.binfo dd{margin:0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>LA ZONE <span>N°01 · Décembre 2026</span></header>
+<div id="stage"><div id="book">
+
+<!-- 1 · COUVERTURE -->
+<div class="page" data-density="hard"><div class="in"><img src="cover.jpg" alt="La Zone, couverture : joueur du Racing en noir et blanc sur fond bleu"></div></div>
+
+<!-- 2 · ÉDITO -->
+<div class="page"><div class="in edito">
+  <h2>Édito</h2>
+  <div class="bar"></div>
+  <div class="sub">Racing – Rouen · Rugby Espoir · 19.12.2026</div>
+  <div class="txt">
+    <p>Soyons honnêtes : ce n'était pas un très gros match. Mais ça faisait longtemps que je n'avais pas shooté, et rien que pour ça, ça valait le déplacement.</p>
+    <p>J'arrive en retard, le match est déjà lancé et je me mets direct dans la zone. Ça court, ça plaque, ça pousse, et ça donne de belles images.</p>
+    <p>Et puis il y a ces joueurs qui ont tout juste 18 ans et qui donnent de l'espoir à tous ceux qui en rêvent. Ça fait du bien à voir.</p>
+    <p>Voilà le numéro 01 de La Zone. Pas de thème, juste mon travail et le plaisir de le montrer. Bonne lecture !</p>
+  </div>
+  <div class="sig">Photos.byvalou</div>
+</div></div>
+
+<!-- 3 · PLAQUAGE -->
+<div class="page"><div class="in fb">
+  <img src="tackle.jpg" alt="Plaquage" style="object-position:40% 50%">
+  <div class="folio r">La Zone · 03</div>
+  <div class="tag r">Plaquage</div>
+</div></div>
+
+<!-- 4 · FACE À FACE -->
+<div class="page"><div class="in fb">
+  <img src="scrum9.jpg" alt="Les deux demis de mêlée face à face avant l'introduction" style="object-position:50% 60%">
+  <div class="folio l">La Zone · 04</div>
+</div></div>
+
+<!-- 5 · LA PASSE -->
+<div class="page"><div class="in fb">
+  <img src="pass.jpg" alt="La passe du demi de mêlée" style="object-position:35% 50%">
+  <div class="folio r">La Zone · 05</div>
+  <div class="tag r">La passe</div>
+</div></div>
+
+<!-- 6 · AU SOL -->
+<div class="page"><div class="in band top">
+  <div class="ph"><img src="ground.jpg" alt="Un joueur au sol protège le ballon" style="object-position:62% 50%"></div>
+  <div class="copy">
+    <h2>Au sol</h2>
+    <div class="txt"><p>Le jeu se joue aussi au ras du gazon, là où personne ne regarde vraiment.</p></div>
+  </div>
+  <div class="folio l dark" style="top:auto;bottom:5cqw">La Zone · 06</div>
+</div></div>
+
+<!-- 7 · AU CŒUR -->
+<div class="page"><div class="in fb">
+  <img src="prop3.jpg" alt="Un joueur en plein effort dans la mêlée" style="object-position:50% 50%">
+  <div class="folio r">La Zone · 07</div>
+  <div class="tag r">Au cœur de la mêlée</div>
+</div></div>
+
+<!-- 8 · LA MÊLÉE (bleu) -->
+<div class="page blue"><div class="in mel">
+  <h2>La<br>mêlée</h2>
+  <div class="sq"><img src="scrumsq.jpg" alt="La poussée en mêlée" style="object-position:50% 50%"></div>
+  <div class="folio l light" style="top:auto;bottom:auto;display:none">La Zone · 08</div>
+</div></div>
+
+<!-- 9 · LA TOUCHE -->
+<div class="page"><div class="in fb">
+  <img src="lineout.jpg" alt="Le talonneur lance en touche" style="object-position:50% 50%">
+  <div class="folio r dark">La Zone · 09</div>
+  <div class="tag r">La touche</div>
+</div></div>
+
+<!-- 10 · REGROUPEMENT -->
+<div class="page"><div class="in band bot">
+  <div class="copy q">
+    <div class="quote">
+      <div class="qbar"></div>
+      <q>« Seul, on va plus vite. Ensemble, on va plus loin. »</q>
+    </div>
+  </div>
+  <div class="ph"><img src="huddle.jpg" alt="Les joueurs du Racing regroupés sur le terrain" style="object-position:50% 50%"></div>
+  <div class="folio l dark" style="top:auto;bottom:auto;display:none">La Zone · 10</div>
+</div></div>
+
+<!-- 11 · COURSE -->
+<div class="page"><div class="in band top">
+  <div class="ph"><img src="runref.jpg" alt="Un joueur lance sa course, l'arbitre au premier plan" style="object-position:52% 50%"></div>
+  <div class="copy">
+    <h2>En<br>course</h2>
+    <div class="txt"><p>Le regard devant, déjà dans l'action suivante.</p></div>
+  </div>
+  <div class="folio r dark" style="top:auto;bottom:5cqw">La Zone · 11</div>
+</div></div>
+
+<!-- 12 · 18 ANS (opener) -->
+<div class="page blue"><div class="in ans">
+  <div class="big">18</div>
+  <div class="answ">ANS</div>
+  <div class="txt">
+    <p>Plusieurs joueurs de ce match ont tout juste 18 ans.</p>
+    <p>J'ai envie de les mettre à l'honneur dans les pages suivantes.</p>
+  </div>
+</div></div>
+
+<!-- 13 · N°11 -->
+<div class="page"><div class="in fb">
+  <img src="n11look.jpg" alt="Côme Nitahrum (N°11) jette un regard par-dessus l'épaule" style="object-position:50% 40%">
+  <div class="folio r dark">La Zone · 13</div>
+  <div class="tag r">Côme Nitahrum · N°11 · 18 ans</div>
+</div></div>
+
+<!-- 14 · N°11 -->
+<div class="page"><div class="in fb">
+  <img src="n11hip.jpg" alt="Côme Nitahrum (N°11) reprend son souffle, devant l'écusson du club" style="object-position:50% 50%">
+  <div class="folio l">La Zone · 14</div>
+</div></div>
+
+<!-- 15 · N°11 -->
+<div class="page"><div class="in fb">
+  <img src="n11run.jpg" alt="Côme Nitahrum (N°11) en pleine course, vu de dos" style="object-position:50% 50%">
+  <div class="folio r">La Zone · 15</div>
+</div></div>
+
+<!-- 16 · MATISSE -->
+<div class="page"><div class="in fb">
+  <img src="matisse.jpg" alt="Lucas Joas, casque bleu, devant l'écusson du Racing" style="object-position:50% 55%">
+  <div class="folio l">La Zone · 16</div>
+  <div class="tag l">Lucas Joas · 18 ans</div>
+</div></div>
+
+<!-- 17 · CASQUE NOIR -->
+<div class="page"><div class="in fb">
+  <img src="casquenoir.jpg" alt="Auguste Perret, casque noir, en position" style="object-position:50% 50%">
+  <div class="folio r">La Zone · 17</div>
+  <div class="tag r">Auguste Perret · 18 ans</div>
+</div></div>
+
+<!-- 18 · DOS -->
+<div class="page" data-density="hard"><div class="in back">
+  <img src="back.png" alt="La Zone, dos du magazine">
+  <div class="binfo t">
+    <div class="bt">La Zone</div>
+    <div class="bs">Magazine photo · N°01</div>
+    <p class="bl">Un match, des visages, et l'envie de se remettre à shooter.</p>
+  </div>
+  <div class="binfo b">
+    <dl>
+      <dt>Match</dt><dd>Racing – Rouen<br>Rugby Espoir · 19.12.2026</dd>
+      <dt>À l'honneur</dt><dd>Côme Nitahrum (N°11)<br>Auguste Perret<br>Lucas Joas</dd>
+      <dt>Photos</dt><dd>Photos.byvalou</dd>
+    </dl>
+  </div>
+</div></div>
+
+</div></div>
+
+<footer>
+  <button id="prev" aria-label="Page précédente">‹</button>
+  <div id="count">Couverture</div>
+  <button id="next" aria-label="Page suivante">›</button>
+</footer>
+<div id="hint">Clique sur les bords ou glisse pour tourner les pages</div>
+
+<script src="page-flip.browser.js"></script>
+<script>
+(function(){
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var total = pages.length;
+  var pf = new St.PageFlip(document.getElementById('book'), {
+    width: 707, height: 1000, size: 'stretch',
+    minWidth: 240, maxWidth: 1000, minHeight: 340, maxHeight: 1414,
+    showCover: true, usePortrait: true, mobileScrollSupport: false,
+    maxShadowOpacity: 0.45, drawShadow: true, flippingTime: 850,
+    autoSize: true, swipeDistance: 25, showPageCorners: true
+  });
+  pf.loadFromHTML(pages);
+
+  var count = document.getElementById('count');
+  function label(i){
+    if (i <= 0) return 'Couverture';
+    if (i >= total - 1) return 'Dos';
+    var portrait = pf.getOrientation && pf.getOrientation() === 'portrait';
+    if (portrait) return 'Page ' + (i + 1) + ' / ' + total;
+    var left = (i % 2 === 1) ? i : i - 1;
+    return 'Pages ' + (left + 1) + '–' + (left + 2) + ' / ' + total;
+  }
+  var book = document.getElementById('book');
+  function recenter(){
+    var i = pf.getCurrentPageIndex(), portrait = pf.getOrientation() === 'portrait';
+    var w = 0, dx = 0;
+    try { w = pf.getRender().getRect().pageWidth || 0; } catch (e) {}
+    if (!w) { for (var k = 0; k < pages.length; k++) { if (pages[k].offsetWidth) { w = pages[k].offsetWidth; break; } } }
+    if (!portrait && w) { if (i <= 0) dx = -w / 2; else if (i >= total - 1) dx = w / 2; }
+    book.style.transform = 'translateX(' + dx + 'px)';
+  }
+  function refresh(){ count.textContent = label(pf.getCurrentPageIndex()); recenter(); }
+  pf.on('flip', refresh);
+  pf.on('changeOrientation', refresh);
+  pf.on('changeState', function(){ recenter(); });
+  window.addEventListener('resize', function(){ setTimeout(recenter, 150); });
+  refresh();
+  setTimeout(recenter, 250);
+  setTimeout(recenter, 900);
+
+  document.getElementById('prev').addEventListener('click', function(){ pf.flipPrev(); });
+  document.getElementById('next').addEventListener('click', function(){ pf.flipNext(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') pf.flipNext();
+    if (e.key === 'ArrowLeft') pf.flipPrev();
+  });
+
+  var hint = document.getElementById('hint');
+  function hideHint(){ hint.style.opacity = 0; }
+  setTimeout(hideHint, 5000);
+  pf.on('flip', hideHint);
+})();
+</script>
+</body>
+</html>
