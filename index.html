@@ -58,6 +58,14 @@ h2{margin:0;font-weight:900;text-transform:uppercase;color:var(--blue);line-heig
 .band h2{font-size:15cqw;margin-bottom:4cqw}
 .band .txt{max-width:70cqw}
 
+/* Planches (plusieurs images) */
+.grid{position:absolute;inset:0;display:grid;gap:1.2cqw;background:#fff}
+.grid>div{position:relative;overflow:hidden}
+.grid>div img{position:absolute;inset:0}
+.grid.two{grid-template-rows:1fr 1fr}
+.grid.q{inset:9cqw 5cqw 6cqw;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2cqw}
+.grid.q .wide{grid-column:1/3}
+
 /* Page bleue */
 .blue{background:var(--blue);color:#fff}
 .blue .in{background:var(--blue)}
@@ -96,10 +104,10 @@ h2{margin:0;font-weight:900;text-transform:uppercase;color:var(--blue);line-heig
 <header>LA ZONE <span>N°01 · Décembre 2026</span></header>
 <div id="stage"><div id="book">
 
-<!-- 1 · COUVERTURE -->
+<!-- 01 · COUVERTURE -->
 <div class="page" data-density="hard"><div class="in"><img src="cover.jpg" alt="La Zone, couverture : joueur du Racing en noir et blanc sur fond bleu"></div></div>
 
-<!-- 2 · ÉDITO -->
+<!-- 02 · ÉDITO -->
 <div class="page"><div class="in edito">
   <h2>Édito</h2>
   <div class="bar"></div>
@@ -113,58 +121,100 @@ h2{margin:0;font-weight:900;text-transform:uppercase;color:var(--blue);line-heig
   <div class="sig">PHOTOS.BYVALOU</div>
 </div></div>
 
-<!-- 3 · PLAQUAGE -->
+<!-- 03 · PLAQUAGE -->
 <div class="page"><div class="in fb">
   <img src="tackle.jpg" alt="Plaquage" style="object-position:40% 50%">
   <div class="folio r">La Zone · 03</div>
   <div class="tag r">Plaquage</div>
 </div></div>
 
-<!-- 4 · FACE À FACE -->
+<!-- 04 · NOUVELLE PAGE -->
 <div class="page"><div class="in fb">
-  <img src="scrum9.jpg" alt="Les deux demis de mêlée face à face avant l'introduction" style="object-position:50% 60%">
+  <img src="evan.jpeg" alt="Un plaquage en pleine action" style="object-position:50% 50%">
   <div class="folio l">La Zone · 04</div>
 </div></div>
 
-<!-- 5 · LA PASSE -->
+<!-- 05 · NOUVELLE PAGE -->
+<div class="page"><div class="in"><div class="grid two">
+    <div><img src="9b5790d87d502205afd732b6d1627a22.jpeg" alt="Le demi de mêlée récupère le ballon, un joueur au sol" style="object-position:50% 55%"></div>
+    <div><img src="maul.jpeg" alt="Gros plan dans le maul" style="object-position:50% 30%"></div>
+</div></div></div>
+
+<!-- 06 · FACE À FACE -->
+<div class="page"><div class="in fb">
+  <img src="scrum9.jpg" alt="Les deux demis de mêlée face à face avant l'introduction" style="object-position:50% 60%">
+  <div class="folio l">La Zone · 06</div>
+</div></div>
+
+<!-- 07 · LA PASSE -->
 <div class="page"><div class="in fb">
   <img src="pass.jpg" alt="La passe du demi de mêlée" style="object-position:35% 50%">
-  <div class="folio r">La Zone · 05</div>
+  <div class="folio r">La Zone · 07</div>
   <div class="tag r">La passe</div>
 </div></div>
 
-<!-- 6 · AU SOL -->
+<!-- 08 · NOUVELLE PAGE -->
+<div class="page"><div class="in"><div class="grid q">
+    <div><img src="Luigi.jpeg" alt="Un joueur prêt à partir, en position" style="object-position:40% 50%"></div>
+    <div><img src="b4ea2ac29ae0e870b553f067dc3976bb.jpeg" alt="Les joueurs reprennent leur souffle, mains sur les hanches" style="object-position:50% 50%"></div>
+    <div class="wide"><img src="photo_de_dos.jpeg" alt="Le numéro 8 vu de dos" style="object-position:45% 60%"></div>
+</div>
+  <div class="folio l dark">La Zone · 08</div>
+</div></div>
+
+<!-- 09 · NOUVELLE PAGE -->
+<div class="page"><div class="in fb">
+  <img src="m_l_e.jpeg" alt="La mêlée sous l'œil de l'arbitre" style="object-position:50% 50%">
+  <div class="folio r dark">La Zone · 09</div>
+</div></div>
+
+<!-- 10 · AU SOL -->
 <div class="page"><div class="in band top">
   <div class="ph"><img src="ground.jpg" alt="Un joueur au sol protège le ballon" style="object-position:62% 50%"></div>
   <div class="copy">
     <h2>Au sol</h2>
     <div class="txt"><p>Le jeu se joue aussi au ras du gazon, là où personne ne regarde vraiment.</p></div>
   </div>
-  <div class="folio l dark" style="top:auto;bottom:5cqw">La Zone · 06</div>
+  <div class="folio l dark" style="top:auto;bottom:5cqw">La Zone · 10</div>
 </div></div>
 
-<!-- 7 · AU CŒUR -->
+<!-- 11 · AU CŒUR -->
 <div class="page"><div class="in fb">
   <img src="prop3.jpg" alt="Un joueur en plein effort dans la mêlée" style="object-position:50% 50%">
-  <div class="folio r">La Zone · 07</div>
+  <div class="folio r">La Zone · 11</div>
   <div class="tag r">Au cœur d'un maul porté</div>
 </div></div>
 
-<!-- 8 · LA MÊLÉE (bleu) -->
+<!-- 12 · LA MÊLÉE (bleu) -->
 <div class="page blue"><div class="in mel">
   <h2>La<br>mêlée</h2>
   <div class="sq"><img src="scrumsq.jpg" alt="La poussée en mêlée" style="object-position:50% 50%"></div>
-  <div class="folio l light" style="top:auto;bottom:auto;display:none">La Zone · 08</div>
+  <div class="folio l light" style="top:auto;bottom:auto;display:none">La Zone · 12</div>
 </div></div>
 
-<!-- 9 · LA TOUCHE -->
+<!-- 13 · LA TOUCHE -->
 <div class="page"><div class="in fb">
   <img src="lineout.jpg" alt="Le talonneur lance en touche" style="object-position:50% 50%">
-  <div class="folio r dark">La Zone · 09</div>
+  <div class="folio r dark">La Zone · 13</div>
   <div class="tag r">La touche</div>
 </div></div>
 
-<!-- 10 · REGROUPEMENT -->
+<!-- 14 · NOUVELLE PAGE -->
+<div class="page"><div class="in"><div class="grid q">
+    <div><img src="focus.jpeg" alt="Le ballon dans la main, en gros plan" style="object-position:45% 50%"></div>
+    <div><img src="passe.jpeg" alt="Une passe dans les airs" style="object-position:50% 50%"></div>
+    <div class="wide"><img src="albuisson_1.jpeg" alt="Auguste Albuisson penché, mains sur les genoux" style="object-position:45% 50%"><div class="tag l">Auguste Albuisson</div></div>
+</div>
+  <div class="folio l dark">La Zone · 14</div>
+</div></div>
+
+<!-- 15 · NOUVELLE PAGE -->
+<div class="page"><div class="in fb">
+  <img src="severin.jpeg" alt="Portrait en noir et blanc" style="object-position:50% 50%">
+  <div class="folio r dark">La Zone · 15</div>
+</div></div>
+
+<!-- 16 · REGROUPEMENT -->
 <div class="page"><div class="in band bot">
   <div class="copy q">
     <div class="quote">
@@ -173,20 +223,33 @@ h2{margin:0;font-weight:900;text-transform:uppercase;color:var(--blue);line-heig
     </div>
   </div>
   <div class="ph"><img src="team.jpeg" alt="Les joueurs du Racing regroupés sur le terrain" style="object-position:50% 50%"></div>
-  <div class="folio l dark">La Zone · 10</div>
+  <div class="folio l dark">La Zone · 16</div>
 </div></div>
 
-<!-- 11 · COURSE -->
+<!-- 17 · COURSE -->
 <div class="page"><div class="in band top">
   <div class="ph"><img src="runref.jpg" alt="Un joueur lance sa course, l'arbitre au premier plan" style="object-position:52% 50%"></div>
   <div class="copy">
     <h2>En<br>course</h2>
     <div class="txt"><p>Le regard devant, déjà dans l'action suivante.</p></div>
   </div>
-  <div class="folio r dark" style="top:auto;bottom:5cqw">La Zone · 11</div>
+  <div class="folio r dark" style="top:auto;bottom:5cqw">La Zone · 17</div>
 </div></div>
 
-<!-- 12 · 18 ANS (opener) -->
+<!-- 18 · NOUVELLE PAGE -->
+<div class="page"><div class="in fb">
+  <img src="touche.jpeg" alt="Le lancer en touche, de dos" style="object-position:50% 50%">
+  <div class="folio l dark">La Zone · 18</div>
+</div></div>
+
+<!-- 19 · NOUVELLE PAGE -->
+<div class="page"><div class="in fb">
+  <img src="come.jpeg" alt="Côme Nitahrum file avec le ballon, deux défenseurs derrière" style="object-position:57% 50%">
+  <div class="folio r">La Zone · 19</div>
+  <div class="tag r">Côme Nitahrum</div>
+</div></div>
+
+<!-- 20 · 18 ANS (opener) -->
 <div class="page blue"><div class="in ans">
   <div class="big">18</div>
   <div class="answ">ANS</div>
@@ -196,70 +259,70 @@ h2{margin:0;font-weight:900;text-transform:uppercase;color:var(--blue);line-heig
   </div>
 </div></div>
 
-<!-- 13 · Come Nitahrum  -->
+<!-- 21 · Come Nitahrum  -->
 <div class="page"><div class="in fb">
   <img src="18_ans.jpeg" alt="Affiche présentation" style="object-position:50% 40%">
-  <div class="folio r">La Zone · 13</div>
+  <div class="folio r">La Zone · 21</div>
 </div></div>
 
-<!-- 14 · Come Nitahrum  -->
+<!-- 22 · Come Nitahrum  -->
 <div class="page"><div class="in fb">
   <img src="come_1.jpeg" alt="Côme Nitahrum (N°11) reprend son souffle, devant l'écusson du club" style="object-position:50% 50%">
-  <div class="folio l dark">La Zone · 14</div>
+  <div class="folio l dark">La Zone · 22</div>
   <div class="tag l">Côme Nitahrum</div>
 </div></div>
 
-<!-- 15 · Come Nitahrum -->
+<!-- 23 · Come Nitahrum -->
 <div class="page"><div class="in fb">
   <img src="n11run.jpg" alt="Côme Nitahrum (N°11) en pleine course, vu de dos" style="object-position:50% 50%">
-  <div class="folio r">La Zone · 15</div>
+  <div class="folio r">La Zone · 23</div>
 </div></div>
 
-<!-- 16 · Lucas Joas -->
+<!-- 24 · Lucas Joas -->
 <div class="page"><div class="in fb">
   <img src="matisse.jpg" alt="Lucas Joas, casque bleu, devant l'écusson du Racing" style="object-position:50% 55%">
-  <div class="folio l">La Zone · 16</div>
+  <div class="folio l">La Zone · 24</div>
   <div class="tag l">Lucas Joas</div>
 </div></div>
 
-  <!-- 17 · Lucas Joas -->
+  <!-- 25 · Lucas Joas -->
 <div class="page"><div class="in fb">
   <img src="joas.jpeg" alt="Lucas Joas, casque bleu, devant l'écusson du Racing" style="object-position:50% 55%">
-  <div class="folio r">La Zone · 17</div>
+  <div class="folio r">La Zone · 25</div>
 </div></div>
   
 
-<!-- 18 · Auguste Pesret -->
+<!-- 26 · Auguste Pesret -->
 <div class="page"><div class="in fb">
   <img src="casquenoir.jpg" alt="Auguste Perret, casque noir, en position" style="object-position:50% 50%">
-  <div class="folio l dark">La Zone · 18</div>
+  <div class="folio l dark">La Zone · 26</div>
   <div class="tag l">Auguste Pesret</div>
 </div></div>
 
-  <!-- 19 · Auguste Pesret -->
+  <!-- 27 · Auguste Pesret -->
 <div class="page"><div class="in fb">
   <img src="pesret.jpeg" alt="Auguste Pesret, casque noir, de dos" style="object-position:50% 55%">
-  <div class="folio r">La Zone · 19</div>
+  <div class="folio r">La Zone · 27</div>
 </div></div>
 
-  <!-- 20 · Auguste Albuisson -->
+  <!-- 28 · Auguste Albuisson -->
 <div class="page"><div class="in fb">
-  <img src="A.Albuisson.jpeg" alt="Auguste Albuisson, devant l'écussion du club" style="object-position:50% 50%">
-  <div class="folio l">La Zone · 20</div>
-  <div class="tag l">Auguste Albuissont</div>
+  <img src="A.Albuisson.jpeg" alt="Auguste Albuisson, devant l'écusson du club" style="object-position:50% 50%">
+  <div class="folio l">La Zone · 28</div>
+  <div class="tag l">Auguste Albuisson</div>
 </div></div>
 
-  <!-- 21 · Auguste Albuisson -->
+  <!-- 29 · Auguste Albuisson -->
   <div class="page"><div class="in band top">
   <div class="ph"><img src="c29571568102e39f25be5d08e6a439cf.jpeg" alt="Albuisson sur le terrain" style="object-position:52% 50%"></div>
   <div class="copy">
     <h2>Surclassé</h2>
     <div class="txt"><p>À même pas 18 ans, il jouait déjà avec les pros. Des débuts encourageants au plus haut niveau. Des matchs solides pour se faire une place.</p></div>
   </div>
-  <div class="folio r">La Zone · 21</div>
+  <div class="folio r">La Zone · 29</div>
 </div></div>
 
-<!-- 22 · DOS -->
+<!-- 30 · DOS -->
 <div class="page" data-density="hard"><div class="in back">
   <img src="back.png" alt="La Zone, dos du magazine">
   <div class="binfo t">
