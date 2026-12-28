@@ -1,0 +1,35 @@
+name: Générer le PDF du magazine
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer Playwright et Chromium
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install --with-deps chromium
+
+      - name: Générer magazine.pdf
+        env:
+          MAGAZINE_URL: ""
+        run: node export-pdf.mjs
+
+      - name: Téléverser le PDF en artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: magazine-pdf
+          path: magazine.pdf
