@@ -4,6 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: [ "main" ]
+    paths:
+      - "export-pdf.mjs"
+      - "index.html"
+      - ".github/workflows/build-pdf.yml"
 
 jobs:
   build-pdf:
@@ -17,10 +21,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Installer Playwright et Chromium
+      - name: Installer Playwright, pdf-lib, sharp et Chromium
         run: |
           npm init -y
-          npm install playwright pdf-lib
+          npm install playwright pdf-lib sharp
           npx playwright install --with-deps chromium
 
       - name: Générer magazine.pdf
@@ -29,7 +33,9 @@ jobs:
         run: node export-pdf.mjs
 
       - name: Téléverser le PDF en artefact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: magazine-pdf
           path: magazine.pdf
+          if-no-files-found: ignore
