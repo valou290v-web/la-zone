@@ -8,66 +8,56 @@ const URL_OU_FICHIER = process.env.MAGAZINE_URL
   : `file://${path.resolve('index.html')}`;
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1240, height: 1754 } });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1100 } });
 
 await page.goto(URL_OU_FICHIER, { waitUntil: 'networkidle' });
 await page.waitForTimeout(1200);
 
-// Cache l'interface de visionneuse et supprime les bordures/ombres
+// Masque l'interface du lecteur et force le plein cadre
 await page.addStyleTag({
   content: `
-    html, body {
+    html, body, #root, #app, main {
       margin: 0 !important;
       padding: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
       background: #061333 !important;
       overflow: hidden !important;
     }
-    button, nav, [class*="hint"], [class*="pill"], [class*="controls"], [class*="bar"] {
+    * { box-shadow: none !important; border-radius: 0 !important; }
+    button, nav, [class*="hint"], [class*="pill"], [class*="controls"], [class*="footer"], [class*="bar"] {
       display: none !important;
     }
   `
 });
 
-// Détecte le nombre de pages via des sélecteurs courants ou un fallback clavier
-const detectedCount = await page.evaluate(() => {
-  const candidates = [
-    document.querySelectorAll('[data-page], .page, .spread, .slide').length,
-    Number(window.__TOTAL_PAGES__ || 0)
-  ];
-  return Math.max(1, ...candidates);
-});
-
-const maxPages = detectedCount > 1 ? detectedCount : 40;
 const mergedPdf = await PDFDocument.create();
-const seenHashes = new Set();
+const seen = new Set();
 
-for (let i = 0; i < maxPages; i++) {
-  await page.emulateMedia({ media: 'print' });
-  const pdfBytes = await page.pdf({
-    width: '210mm',
-    height: '297mm',
-    printBackground: true,
-    margin: { top: '0mm', right: '0mm', bottom: '0mm', left: '0mm' }
+// 16 pages max selon ton lecteur (PAGES 2-3 / 16)
+for (let i = 0; i < 20; i++) {
+  await page.waitForTimeout(400);
+
+  const sig = await page.evaluate(() => {
+    const active = document.querySelector('.page.active, .spread.active, [data-active="true"]');
+    return (active ? active.innerText : document.body.innerText || '').trim().slice(0, 250);
   });
+  if (i > 0 && seen.has(sig)) break;
+  seen.add(sig);
 
-  // Évite les doublons si on arrive à la fin du magazine
-  const signature = await page.evaluate(() => (document.body.innerText || '').trim().slice(0, 300));
-  const key = `${i === 0 ? 'cover' : ''}-${signature}-${pdfBytes.byteLength}`;
-  if (i > 0 && seenHashes.has(signature)) break;
-  seenHashes.add(signature);
+  // Capture en PNG haute résolution puis intègre dans le PDF (évite les coupures de lecteur)
+  const pngBuffer = await page.screenshot({ fullPage: false, type: 'png' });
+  const pdfTemp = await PDFDocument.create();
+  const img = await pdfTemp.embedPng(pngBuffer);
+  const pdfPage = pdfTemp.addPage([img.width, img.height]);
+  pdfPage.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
 
-  const srcPdf = await PDFDocument.load(pdfBytes);
-  const copiedPages = await mergedPdf.copyPages(srcPdf, srcPdf.getPageIndices());
-  copiedPages.forEach((p) => mergedPdf.addPage(p));
+  const bytes = await pdfTemp.save();
+  const src = await PDFDocument.load(bytes);
+  const copied = await mergedPdf.copyPages(src, src.getPageIndices());
+  copied.forEach((p) => mergedPdf.addPage(p));
 
-  // Essaie de passer à la page suivante
-  const nextBtn = page.locator('button').last();
   await page.keyboard.press('ArrowRight');
-  await page.waitForTimeout(500);
-  if (i === 0 && seenHashes.size === 1 && (await nextBtn.count())) {
-    await nextBtn.click({ force: true }).catch(() => {});
-    await page.waitForTimeout(500);
-  }
 }
 
 await fs.writeFile('magazine.pdf', await mergedPdf.save());
