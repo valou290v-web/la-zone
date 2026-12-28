@@ -8,7 +8,7 @@ const URL_OU_FICHIER = process.env.MAGAZINE_URL
   : `file://${path.resolve('index.html')}`;
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1600, height: 1100 }, deviceScaleFactor: 2 });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1100 } });
 
 await page.goto(URL_OU_FICHIER, { waitUntil: 'networkidle' });
 await page.waitForTimeout(1200);
@@ -67,9 +67,17 @@ for (let i = 0; i < 24; i++) {
   if (i > 0 && seen.has(sig)) break;
   seen.add(sig);
 
-  const pngBuffer = target
-    ? await target.screenshot({ type: 'png' })
-    : await page.screenshot({ type: 'png' });
+  let pngBuffer;
+  try {
+    if (target && (await target.isVisible().catch(() => false))) {
+      await target.scrollIntoViewIfNeeded().catch(() => {});
+      pngBuffer = await target.screenshot({ type: 'png', timeout: 15000 });
+    } else {
+      pngBuffer = await page.screenshot({ type: 'png', timeout: 15000 });
+    }
+  } catch {
+    pngBuffer = await page.screenshot({ type: 'png', timeout: 15000 });
+  }
 
   const pdfTemp = await PDFDocument.create();
   const img = await pdfTemp.embedPng(pngBuffer);
